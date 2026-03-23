@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - Ever After Florals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#fff1f8,#fce4ec);min-height:100vh;}
+        .navbar{background:linear-gradient(135deg,#ff69b4,#ff1493);padding:15px 0;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(255,105,180,0.3);}
+        .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 20px;}
+        .logo{font-size:2em;font-weight:700;color:white;}
+        .nav-center{display:flex;gap:15px;align-items:center;flex-wrap:wrap;}
+        .nav-link{color:white;text-decoration:none;font-weight:600;padding:10px 15px;border-radius:25px;transition:0.3s;font-size:14px;}
+        .nav-link:hover{background:rgba(255,255,255,0.2);}
+        .nav-link.active{background:white;color:#ff1493;}
+        .content{padding:80px 20px;}
+        .contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:40px;max-width:1000px;margin:0 auto;}
+        .contact-card{background:white;border-radius:25px;padding:40px;box-shadow:0 15px 40px rgba(255,105,180,0.2);text-align:center;transition:0.3s;}
+        .contact-card:hover{transform:translateY(-10px);}
+        .contact-card h3{font-size:2em;color:#ff69b4;margin-bottom:20px;}
+        .contact-card p{font-size:1.2em;margin-bottom:15px;}
+        @media(max-width:768px){.nav-center{gap:8px;}.nav-link{font-size:12px;padding:6px 12px;}}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🌸 Ever After Florals</div>
+            <div class="nav-center">
+                <a href="index.html" class="nav-link">🏠 Home</a>
+                <a href="about.html" class="nav-link">📖 About</a>
+                <a href="contact.html" class="nav-link active">📞 Contact</a>
+                <a href="how-to-order.html" class="nav-link">🛒 How to Order</a>
+                <a href="location.html" class="nav-link">📍 Location</a>
+                <a href="login.html" class="nav-link">🔐 Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="content">
+        <h1 style="text-align:center;font-size:3.5em;background:linear-gradient(45deg,#ff1493,#ff69b4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:60px;">📞 Get In Touch</h1>
+        
+        <div class="contact-grid">
+            <div class="contact-card">
+                <h3>📍 Our Location</h3>
+                <p>#70 G.Magsalin St Brgy. Calzada Tipas Taguig City</p>
+                <p>Pin Loc: Rima's Store</p>
+            </div>
+            <div class="contact-card">
+                <h3>📱 Phone Numbers</h3>
+                <p><strong>+63 951 577 3229</strong></p>
+                <p><strong>+63 998 765 4321</strong></p>
+                <p>Mon-Sun 8AM-8PM</p>
+            </div>
+            <div class="contact-card">
+                <h3>✉️ Email Us</h3>
+                <p><strong>daya@gmail.com</strong></p>
+                <p><strong>jared@gmail.com</strong></p>
+                <p>Response within a minute</p>
+            </div>
+        </div>
+        
+        <div style="text-align:center;margin-top:60px;">
+            <a href="index.html" style="background:linear-gradient(45deg,#ff1493,#ff69b4);color:white;padding:18px 40px;border-radius:30px;font-size:18px;font-weight:600;text-decoration:none;display:inline-block;">🌸 Continue Shopping</a>
+        </div>
+    </div>
+</body>
+</html>

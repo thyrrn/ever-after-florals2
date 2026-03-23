@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Ever After Florals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;}
+        
+        .admin-container{max-width:400px;width:100%;background:white;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,0.3);overflow:hidden;}
+        .header{background:linear-gradient(135deg,#667eea,#764ba2);color:white;padding:40px 30px;text-align:center;}
+        .header h1{font-size:2.2em;margin-bottom:10px;}
+        
+        .admin-form{padding:40px 30px;}
+        .form-group{margin-bottom:25px;}
+        .form-group label{display:block;margin-bottom:8px;font-weight:600;color:#555;}
+        .form-group input{width:100%;padding:15px;border:2px solid #667eea;border-radius:12px;font-size:16px;font-family:'Poppins';transition:0.3s;}
+        .form-group input:focus{outline:none;border-color:#764ba2;box-shadow:0 0 0 3px rgba(102,126,234,0.1);}
+        
+        .btn-admin{background:linear-gradient(45deg,#667eea,#764ba2);color:white;border:none;padding:15px;font-size:16px;font-weight:600;border-radius:25px;cursor:pointer;width:100%;transition:0.3s;}
+        .btn-admin:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(102,126,234,0.4);}
+        .btn-admin:disabled{background:#ccc;transform:none;cursor:not-allowed;}
+        
+        .customer-link{display:block;text-align:center;margin-top:20px;color:#667eea;font-weight:600;text-decoration:none;}
+        
+        .loading{display:none;text-align:center;color:#667eea;font-weight:600;}
+        .spinner{border:3px solid #f3f3f3;border-top:3px solid #667eea;border-radius:50%;width:30px;height:30px;animation:spin 1s linear infinite;margin:0 auto 10px;}
+        @keyframes spin{0%{transform:rotate(0deg);}100%{transform:rotate(360deg);}}
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="header">
+            <h1>👨‍💼 Admin Login</h1>
+            <p>Access admin dashboard</p>
+        </div>
+        
+        <form class="admin-form" id="adminLoginForm">
+            <div class="form-group">
+                <label>Admin Email</label>
+                <input type="email" id="adminEmail" placeholder="admin@everafterflorals.com" required>
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="adminPassword" required>
+            </div>
+            
+            <div class="loading" id="loginLoading">
+                <div class="spinner"></div>
+                <p>Logging in...</p>
+            </div>
+            
+            <button type="submit" class="btn-admin" id="loginBtn">Login to Admin</button>
+        </form>
+        
+        <a href="login.html" class="customer-link">👤 Customer Login</a>
+    </div>
+
+    <script>
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // NO PAGE RELOAD
+            
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            const btn = document.getElementById('loginBtn');
+            const loading = document.getElementById('loginLoading');
+            
+            // Show loading
+            btn.disabled = true;
+            btn.textContent = 'Logging in...';
+            loading.style.display = 'block';
+            
+            // Admin credentials
+            const ADMIN_EMAIL = 'admin@everafterflorals.com';
+            const ADMIN_PASSWORD = 'admin123';
+            
+            setTimeout(() => { // Simulate login
+                if (email === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
+                    localStorage.setItem('adminLoggedIn', 'true');
+                    window.location.href = 'admin-dashboard.html'; // Go to dashboard
+                } else {
+                    alert('❌ Invalid credentials!');
+                    btn.disabled = false;
+                    btn.textContent = 'Login to Admin';
+                    loading.style.display = 'none';
+                }
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Ever After Florals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#fff1f8,#fce4ec);min-height:100vh;padding:20px;}
+        
+        .container{max-width:1000px;margin:0 auto;background:white;border-radius:20px;box-shadow:0 20px 60px rgba(255,105,180,0.2);overflow:hidden;}
+        .header{background:linear-gradient(135deg,#ff69b4,#ff1493);color:white;padding:30px;text-align:center;}
+        .header h1{font-size:2.5em;margin-bottom:10px;}
+        
+        .checkout-content{display:grid;grid-template-columns:1fr 350px;gap:40px;padding:40px;}
+        .order-summary{background:#f8f9fa;padding:30px;border-radius:15px;}
+        .summary-title{font-size:1.5em;color:#333;margin-bottom:20px;}
+        .order-item{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid #eee;}
+        .order-item:last-child{border-bottom:none;}
+        .item-name{font-weight:600;}
+        .item-price{font-weight:600;color:#ff1493;}
+        .total-row{margin:20px 0;font-size:1.3em;font-weight:700;color:#ff1493;}
+        
+        .checkout-form h3{font-size:1.4em;margin-bottom:20px;color:#333;}
+        .form-group{margin-bottom:25px;}
+        .form-group label{display:block;margin-bottom:8px;font-weight:600;color:#555;}
+        .form-group input,.form-group select,.form-group textarea{
+            width:100%;padding:15px;border:2px solid #ff69b4;border-radius:12px;font-size:16px;font-family:'Poppins',sans-serif;
+            transition:0.3s;
+        }
+        .form-group input:focus{outline:none;border-color:#ff1493;box-shadow:0 0 0 3px rgba(255,105,180,0.1);}
+        
+        .form-row{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+        .payment-methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px;margin:20px 0;}
+        .payment-option{padding:15px;border:2px solid #eee;border-radius:12px;cursor:pointer;transition:0.3s;text-align:center;}
+        .payment-option:hover{border-color:#ff69b4;}
+        .payment-option.selected{border-color:#ff1493;background:rgba(255,105,180,0.1);}
+        .payment-option input{display:none;}
+        
+        .btn-primary{background:linear-gradient(45deg,#ff1493,#ff69b4);color:white;border:none;padding:18px 40px;border-radius:25px;font-size:18px;font-weight:600;cursor:pointer;width:100%;transition:0.3s;}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,105,180,0.4);}
+        
+        .order-complete{display:none;text-align:center;padding:80px;}
+        .order-complete.show{display:block;}
+        .success-icon{font-size:6em;margin-bottom:20px;color:#28a745;}
+        .order-number{font-size:1.8em;color:#28a745;margin:30px 0;font-weight:700;}
+        
+        @media(max-width:768px){
+            .checkout-content{grid-template-columns:1fr;padding:20px;}
+            .form-row{grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌸 Checkout</h1>
+            <p>Complete your beautiful order</p>
+        </div>
+        
+        <div class="checkout-content" id="checkoutForm">
+            <div class="checkout-form">
+                <h3>📦 Delivery Information</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>First Name *</label>
+                        <input type="text" id="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Last Name *</label>
+                        <input type="text" id="lastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Complete Address *</label>
+                    <textarea id="address" rows="3" required placeholder="House #, Street, Barangay, City"></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Delivery Date</label>
+                        <input type="date" id="deliveryDate">
+                    </div>
+                    <div class="form-group">
+                        <label>Special Note</label>
+                        <textarea id="note" rows="2" placeholder="Birthday message, leave at gate, etc..."></textarea>
+                    </div>
+                </div>
+                
+                <h3>💳 Payment Method</h3>
+                <div class="payment-methods">
+                    <label class="payment-option selected">
+                        <input type="radio" name="payment" value="gcash" checked>
+                        <div>💳 GCash</div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="maya">
+                        <div>💳 Maya</div>
+                    </label>
+                    <label class="payment-option">
+                        <input type="radio" name="payment" value="cod">
+                        <div>📦 Cash on Delivery</div>
+                    </label>
+                </div>
+                
+                <button class="btn-primary" onclick="placeOrder()">✅ Place Order Now</button>
+            </div>
+            
+            <div class="order-summary">
+                <h3 class="summary-title">Order Summary</h3>
+                <div id="orderItems"></div>
+                <div class="total-row">
+                    Total: ₱<span id="orderTotal">0</span>
+                </div>
+                <div style="margin-top:30px;">
+                    <p style="color:#666;font-size:14px;">Free delivery in Metro Manila</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SUCCESS PAGE -->
+        <div class="order-complete" id="successPage">
+            <div class="success-icon">✅</div>
+            <h2 style="font-size:2.5em;color:#28a745;margin-bottom:20px;">Order Placed Successfully!</h2>
+            <p style="font-size:1.3em;color:#666;margin-bottom:30px;">Thank you for your order! Your beautiful flowers are on the way! 🌸</p>
+            <div class="order-number">Order #<span id="orderNumber"></span></div>
+            <p style="font-size:1.1em;color:#555;margin:30px 0;">We'll send you a confirmation SMS shortly.</p>
+            <button class="btn-primary" onclick="goHome()" style="max-width:300px;">🌸 Continue Shopping</button>
+        </div>
+    </div>
+
+    <script>
+        // GET CART FROM URL PARAMETER
+        const urlParams = new URLSearchParams(window.location.search);
+        const cartData = urlParams.get('cart');
+        let cart = [];
+        
+        if(cartData){
+            try{
+                cart = JSON.parse(decodeURIComponent(cartData));
+            }catch(e){
+                alert('Error loading cart. Please go back to shop.');
+                window.location.href = 'index.html';
+            }
+        }
+        
+        if(cart.length === 0){
+            alert('No items in cart!');
+            window.location.href = 'index.html';
+        }
+
+        // DISPLAY ORDER SUMMARY
+        function displayOrderSummary(){
+            const orderItems = document.getElementById('orderItems');
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            orderItems.innerHTML = cart.map(item => `
+                <div class="order-item">
+                    <div>
+                        <div class="item-name">${item.name}</div>
+                        <div style="font-size:0.9em;color:#666;">${item.qty} × ₱${item.price.toLocaleString()}</div>
+                    </div>
+                    <div class="item-price">₱${(item.price * item.qty).toLocaleString()}</div>
+                </div>
+            `).join('');
+            
+            document.getElementById('orderTotal').textContent = total.toLocaleString();
+        }
+
+        // PAYMENT SELECTION
+        document.querySelectorAll('input[name="payment"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.querySelectorAll('.payment-option').forEach(opt => opt.classList.remove('selected'));
+                this.parentElement.classList.add('selected');
+            });
+        });
+
+        // PLACE ORDER - SUCCESS ONLY (SAVES TO ADMIN SILENTLY)
+        function placeOrder(){
+            const firstName = document.getElementById('firstName').value.trim();
+            const lastName = document.getElementById('lastName').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const address = document.getElementById('address').value.trim();
+            
+            if(!firstName || !lastName || !phone || !address){
+                alert('❌ Please fill all required fields (*)');
+                return;
+            }
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const orderNumber = 'EA' + Date.now().toString().slice(-6);
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+            
+            // SAVE ORDER FOR ADMIN (SILENTLY - NO POPUP)
+            const orderData = {
+                id: orderNumber,
+                customer: `${firstName} ${lastName}`,
+                phone: phone,
+                address: address,
+                items: cart.map(item => `${item.name} x${item.qty}`),
+                total: total,
+                payment: payment,
+                status: 'Pending',
+                date: new Date().toLocaleString()
+            };
+            
+            // SAVE TO LOCALSTORAGE FOR ADMIN
+            let adminOrders = JSON.parse(localStorage.getItem('adminOrders') || '[]');
+            adminOrders.unshift(orderData);
+            localStorage.setItem('adminOrders', JSON.stringify(adminOrders));
+            
+            // SHOW SUCCESS PAGE
+            document.getElementById('checkoutForm').style.display = 'none';
+            document.getElementById('successPage').classList.add('show');
+            document.getElementById('orderNumber').textContent = orderNumber;
+            
+            // CLEAR CART
+            localStorage.removeItem('cart');
+        }
+
+        function goHome(){
+            window.location.href = 'index.html';
+        }
+
+        // SET MINIMUM DELIVERY DATE (TOMORROW)
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('deliveryDate').min = tomorrow.toISOString().split('T')[0];
+
+        // INITIALIZE
+        displayOrderSummary();
+    </script>
+</body>
+</html>

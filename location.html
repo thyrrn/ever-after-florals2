@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Location - Ever After Florals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#fff1f8,#fce4ec);min-height:100vh;}
+        
+        /* NAVBAR - SAME AS OTHER PAGES */
+        .navbar{background:linear-gradient(135deg,#ff69b4,#ff1493);padding:15px 0;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(255,105,180,0.3);}
+        .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 20px;}
+        .logo{font-size:2em;font-weight:700;color:white;}
+        .nav-center{display:flex;gap:15px;align-items:center;flex-wrap:wrap;}
+        .nav-link{color:white;text-decoration:none;font-weight:600;padding:10px 15px;border-radius:25px;transition:0.3s;font-size:14px;}
+        .nav-link:hover{background:rgba(255,255,255,0.2);}
+        .nav-link.active{background:white;color:#ff1493;}
+        
+        /* LOCATION CONTENT */
+        .hero{padding:100px 20px;text-align:center;}
+        .hero h1{font-size:3.5em;background:linear-gradient(45deg,#ff1493,#ff69b4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px;}
+        .hero p{font-size:1.3em;color:#666;margin-bottom:60px;}
+        
+        .location-container{max-width:1100px;margin:0 auto;}
+        .map-card{background:white;border-radius:25px;overflow:hidden;box-shadow:0 20px 60px rgba(255,105,180,0.3);margin:40px 0;}
+        .map-header{background:linear-gradient(135deg,#ff69b4,#ff1493);color:white;padding:40px;text-align:center;}
+        .map-info{padding:50px;background:#f8f9fa;display:grid;grid-template-columns:1fr 1fr;gap:60px;}
+        
+        .location-details h3{font-size:2.2em;color:#ff69b4;margin-bottom:25px;}
+        .address{font-size:1.5em;font-weight:700;color:#333;margin-bottom:20px;line-height:1.4;}
+        .hours{margin-top:30px;}
+        .hours h4{font-size:1.4em;color:#555;margin-bottom:15px;}
+        .hour-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;}
+        .hour-row:last-child{border-bottom:none;}
+        
+        .delivery-info{text-align:center;padding:60px;background:linear-gradient(135deg,#fff1f8,#fce4ec);}
+        .delivery-info h3{font-size:2.5em;color:#ff1493;margin-bottom:20px;}
+        
+        .cta-button{background:linear-gradient(45deg,#ff1493,#ff69b4);color:white;padding:20px 50px;border-radius:30px;font-size:20px;font-weight:600;text-decoration:none;display:inline-block;margin:40px 0;box-shadow:0 15px 40px rgba(255,105,180,0.4);transition:0.3s;}
+        .cta-button:hover{transform:translateY(-3px);box-shadow:0 20px 50px rgba(255,105,180,0.5);}
+        
+        @media(max-width:768px){
+            .nav-center{gap:8px;flex-direction:column;}
+            .nav-link{font-size:12px;padding:8px 12px;}
+            .map-info{grid-template-columns:1fr;padding:30px 20px;gap:30px;}
+            .hero h1{font-size:2.5em;}
+            .address{font-size:1.2em;}
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🌸 Ever After Florals</div>
+            <div class="nav-center">
+                <a href="index.html" class="nav-link">🏠 Home</a>
+                <a href="about.html" class="nav-link">📖 About</a>
+                <a href="contact.html" class="nav-link">📞 Contact</a>
+                <a href="how-to-order.html" class="nav-link">🛒 How to Order</a>
+                <a href="location.html" class="nav-link active">📍 Location</a>
+                <a href="login.html" class="nav-link">🔐 Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1>📍 Find Us</h1>
+        <p>Visit our flower shop or check our delivery areas</p>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <div class="location-container">
+        <!-- SHOP LOCATION -->
+        <div class="map-card">
+            <div class="map-header">
+                <h2 style="font-size:2.5em;margin-bottom:10px;">🏬 Our Flower Shop</h2>
+                <p>Fresh flowers daily from our premium shop</p>
+            </div>
+            <div class="map-info">
+                <div class="location-details">
+                    <h3>📍 Exact Address</h3>
+                    <div class="address">
+                        Rima's Store-<br>
+                        #70 G Magsalin St.<br>
+                        Barangay Calzada Tipas<br>
+                        Taguig City, 1030<br>
+                        Metro Manila, Philippines
+                    </div>
+                    <div class="hours">
+                        <h4>🕒 Shop Hours</h4>
+                        <div class="hour-row">
+                            <span>Monday - Saturday</span>
+                            <span>8:00 AM - 8:00 PM</span>
+                        </div>
+                        <div class="hour-row">
+                            <span>Sunday</span>
+                            <span>9:00 AM - 6:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="location-details">
+                    <h3>🚚 Delivery Areas</h3>
+                    <div style="font-size:1.2em;line-height:1.6;color:#555;">
+                        <p><strong>✅ FREE DELIVERY:</strong></p>
+                        <p>• Ibayo • Calzada • San Joaquin • Bambang<br>
+                        Pasig • Pateros • Levi • Cainta </p>
+                        <p style="margin-top:20px;"><strong>💸 ₱200 Delivery fee:</strong><br>
+                        Marikina • Pasay • Las Piñas • Muntinlupa</p>
+                        <p><strong>Same Day Delivery:</strong> Order before 2PM</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- GOOGLE MAPS EMBED (OPTIONAL) -->
+        <div style="background:white;border-radius:25px;overflow:hidden;box-shadow:0 20px 60px rgba(255,105,180,0.3);margin:40px 0;">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3861.9999999999995!2d121.019999!3d14.599999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTTCsDM1JzU5LjkiTiAxMjjCsDAxJzU5LjkiRQ!5e0!3m2!1sen!2sph!4v1699999999999" 
+                width="100%" 
+                height="450" 
+                style="border:0;border-radius:0 0 25px 25px;" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+
+        <!-- CALL TO ACTION -->
+        <div class="delivery-info">
+            <h3>🌸 Ready to Order?</h3>
+            <p style="font-size:1.3em;color:#666;margin-bottom:30px;">Fresh flowers delivered to your door!</p>
+            <a href="index.html" class="cta-button">🛒 Shop Now</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Order - Ever After Florals</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#fff1f8,#fce4ec);min-height:100vh;}
+        .navbar{background:linear-gradient(135deg,#ff69b4,#ff1493);padding:15px 0;position:sticky;top:0;z-index:100;box-shadow:0 4px 20px rgba(255,105,180,0.3);}
+        .nav-container{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:0 20px;}
+        .logo{font-size:2em;font-weight:700;color:white;}
+        .nav-center{display:flex;gap:15px;align-items:center;flex-wrap:wrap;}
+        .nav-link{color:white;text-decoration:none;font-weight:600;padding:10px 15px;border-radius:25px;transition:0.3s;font-size:14px;}
+        .nav-link:hover{background:rgba(255,255,255,0.2);}
+        .nav-link.active{background:white;color:#ff1493;}
+        .steps{padding:80px 20px;max-width:1000px;margin:0 auto;}
+        .step-card{background:white;border-radius:25px;padding:40px;margin:30px 0;box-shadow:0 15px 40px rgba(255,105,180,0.2);display:flex;align-items:center;gap:30px;}
+        .step-number{width:80px;height:80px;background:linear-gradient(45deg,#ff1493,#ff69b4);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2em;font-weight:700;}
+        .step-content h3{font-size:1.8em;color:#ff69b4;margin-bottom:15px;}
+        @media(max-width:768px){.step-card{flex-direction:column;text-align:center;}.nav-center{gap:8px;}.nav-link{font-size:12px;padding:6px 12px;}}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">🌸 Ever After Florals</div>
+            <div class="nav-center">
+                <a href="index.html" class="nav-link">🏠 Home</a>
+                <a href="about.html" class="nav-link">📖 About</a>
+                <a href="contact.html" class="nav-link">📞 Contact</a>
+                <a href="how-to-order.html" class="nav-link active">🛒 How to Order</a>
+                <a href="location.html" class="nav-link">📍 Location</a>
+                <a href="login.html" class="nav-link">🔐 Login</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="steps">
+        <h1 style="text-align:center;font-size:3.5em;background:linear-gradient(45deg,#ff1493,#ff69b4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px;">🛒 How To Order</h1>
+        <p style="text-align:center;font-size:1.3em;color:#666;margin-bottom:60px;">Super simple 4-step process!</p>
+
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <h3>🌸 Browse & Select</h3>
+                <p>Choose from our beautiful collection of fresh flowers</p>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <h3>🛒 Add to Cart</h3>
+                <p>Click any flower and add your desired quantity to cart</p>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-content">
+                <h3>✅ Checkout</h3>
+                <p>Fill delivery details and choose payment (GCash/COD)</p>
+            </div>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">4</div>
+            <div class="step-content">
+                <h3>🎉 Delivered!</h3>
+                <p>Receive fresh flowers at your door within 24 hours</p>
+            </div>
+        </div>
+
+        <div style="text-align:center;margin-top:60px;">
+            <a href="index.html" style="background:linear-gradient(45deg,#ff1493,#ff69b4);color:white;padding:20px 50px;border-radius:30px;font-size:20px;font-weight:600;text-decoration:none;display:inline-block;">🚀 Start Shopping Now</a>
+        </div>
+    </div>
+</body>
+</html>
